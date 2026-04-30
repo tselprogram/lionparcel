@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Lion Parcel x Telkomsel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f4f4;min-height:100vh}
+:root{--primary:#E8213C;--primary-dark:#c8001a;--primary-light:#fff0f2}
+
+.container{max-width:480px;margin:0 auto;background:#f4f4f4;min-height:100vh;display:flex;flex-direction:column}
+
+.hero-header{background:var(--primary);padding:20px 16px 28px;position:relative;overflow:hidden}
+.hero-header::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,0.07);border-radius:50%}
+.hero-header::before{content:'';position:absolute;bottom:-60px;left:-20px;width:200px;height:200px;background:rgba(0,0,0,0.05);border-radius:50%}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;position:relative;z-index:1}
+.hero-brand{display:flex;align-items:center;gap:10px}
+.hero-logo{width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.hero-logo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.hero-name{font-size:16px;font-weight:700;color:#fff;line-height:1.1}
+.hero-tag{font-size:9px;color:rgba(255,255,255,0.7);letter-spacing:0.5px}
+.hero-partner{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:4px 12px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap}
+.hero-body{position:relative;z-index:1}
+.hero-title{font-size:22px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:6px}
+.hero-sub{font-size:12px;color:rgba(255,255,255,0.75);line-height:1.5}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.hero-stat{background:rgba(255,255,255,0.15);border-radius:10px;padding:10px 12px;text-align:center}
+.hero-stat .num{font-size:22px;font-weight:800;color:#fff}
+.hero-stat .lbl{font-size:10px;color:rgba(255,255,255,0.75);margin-top:2px}
+
+.main-content{flex:1;padding:0}
+
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);margin:12px 12px 0}
+.card-header{background:var(--primary);padding:20px;text-align:center}
+.card-header h2{color:#fff;font-size:17px;font-weight:700;margin-bottom:4px}
+.card-header p{color:rgba(255,255,255,0.8);font-size:12px}
+.card-body{padding:20px 16px;position:relative}
+
+.menu-wrap{padding:16px 12px 8px}
+.menu-title{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.menu-sub{font-size:12px;color:#888;margin-bottom:14px}
+.menu-grid{display:flex;flex-direction:column;gap:10px}
+.menu-card{background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);cursor:pointer;transition:transform .15s,box-shadow .15s;border:1.5px solid transparent}
+.menu-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.1);border-color:var(--primary)}
+.menu-card:active{transform:scale(0.98)}
+.menu-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.menu-info h3{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:3px}
+.menu-info p{font-size:11px;color:#888;line-height:1.4}
+.menu-arr{margin-left:auto;color:#ccc;font-size:18px;flex-shrink:0}
+
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:#444;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border .15s;color:#222;background:#fff}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(232,33,60,0.08)}
+.form-group textarea{resize:vertical;min-height:72px}
+.form-group select{width:100%;padding:11px 36px 11px 14px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:14px;font-family:inherit;outline:none;color:#222;background:#fff;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.form-group select:disabled{background-color:#f5f5f5;color:#aaa;cursor:not-allowed}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-error{font-size:11px;color:#e53935;margin-top:4px;display:none}
+input.err,textarea.err,select.err{border-color:#e53935}
+
+.radio-row{display:flex;gap:10px;margin-top:4px}
+.kode-agen-wrap{background:#fff8e1;border:1.5px solid #FFA000;border-radius:10px;padding:14px;margin-bottom:14px}
+.kode-agen-wrap label{color:#7a4f00!important}
+.kode-agen-wrap input{border-color:#FFA000;background:#fffdf5;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:15px}
+.kode-agen-wrap input:focus{border-color:#e65100;box-shadow:0 0 0 3px rgba(255,160,0,0.15)}
+.kode-agen-hint{font-size:11px;color:#9e6c00;margin-top:5px;display:flex;align-items:center;gap:4px}
+.radio-opt{flex:1;border:1.5px solid #e8e8e8;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;color:#555;transition:all .15s}
+.radio-opt.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.radio-opt input{accent-color:var(--primary);width:14px;height:14px}
+
+.kurir-section{background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:14px;margin-bottom:14px;display:none}
+.kurir-section.active{display:block}
+.kurir-header{font-size:13px;font-weight:700;color:#333;margin-bottom:10px}
+.kurir-entry{display:flex;gap:8px;margin-bottom:8px}
+.kurir-entry input{flex:1}
+.remove-kurir{background:#fff0f2;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--primary);font-size:16px;flex-shrink:0}
+.add-kurir-btn{background:none;border:1.5px dashed var(--primary);border-radius:8px;padding:9px;width:100%;cursor:pointer;color:var(--primary);font-size:13px;font-weight:700;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+
+.btn-primary{width:100%;background:var(--primary);color:#fff;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:6px}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-primary:disabled{background:#ccc;cursor:not-allowed}
+.btn-outline{background:none;border:none;color:var(--primary);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;padding:0 0 14px;display:flex;align-items:center;gap:4px}
+.btn-secondary{width:100%;background:#f5f5f5;color:#333;border:1.5px solid #ddd;padding:12px;border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:10px}
+
+.error-box{background:#fff0f0;border:1px solid #fcc;border-radius:8px;padding:12px 14px;color:#c00;font-size:13px;margin-top:10px;display:none}
+
+.success-wrap{text-align:center;padding:8px 0}
+.success-icon-big{width:72px;height:72px;background:#e8f5e9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px}
+.success-wrap h2{font-size:20px;font-weight:800;color:#1a1a1a;margin-bottom:6px}
+.success-wrap .sub{color:#777;font-size:13px;margin-bottom:20px;line-height:1.6}
+.code-box{background:#fff8e1;border:2px dashed #FFA000;border-radius:14px;padding:24px 16px;margin-bottom:18px}
+.code-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#bbb;margin-bottom:10px;text-transform:uppercase}
+.code-pill{background:var(--primary);display:inline-block;padding:12px 28px;border-radius:10px;margin-bottom:8px}
+.code-pill span{color:#fff;font-size:26px;font-weight:800;letter-spacing:6px;font-family:'Courier New',monospace}
+.code-hint{font-size:12px;color:#888}
+.action-btns{display:flex;gap:8px;margin-bottom:14px}
+.btn-copy{flex:1;background:#f5f5f5;color:#333;border:1.5px solid #ddd;padding:11px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-copy.copied{background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
+.btn-wa{flex:1.4;background:#25D366;color:#fff;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.email-note{background:#f0f7ff;border-radius:8px;padding:12px;font-size:12px;color:#1565c0;display:flex;align-items:center;gap:8px;line-height:1.5}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--primary)}
+.stat-lbl{font-size:11px;color:#888;margin-top:3px}
+
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f5f5f5}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.lb-rank.gold{background:#fff3cd;color:#856404}
+.lb-rank.silver{background:#f1f1f1;color:#555}
+.lb-rank.bronze{background:#fdebd0;color:#7a4f00}
+.lb-name{flex:1;font-size:14px;font-weight:600;color:#1a1a1a}
+.lb-klaim{font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:3px 10px;border-radius:20px}
+
+.loading-overlay{display:none;position:absolute;inset:0;background:rgba(255,255,255,0.9);z-index:100;align-items:center;justify-content:center;border-radius:16px}
+.loading-overlay.show{display:flex}
+.spinner{width:36px;height:36px;border:3px solid #f0f0f0;border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+
+
+
+
+
+/* POIN SAYA section */
+.poin-saldo-wrap{margin-bottom:24px}
+.poin-agen-info{text-align:center;margin-bottom:16px}
+.poin-nama{font-size:18px;font-weight:700;color:#222;margin-bottom:6px}
+.poin-kode{font-size:13px}
+.poin-saldo-box{background:linear-gradient(135deg,#E8213C 0%,#c8001a 100%);color:#fff;border-radius:14px;padding:24px 20px;text-align:center;box-shadow:0 4px 16px rgba(232,33,60,0.25)}
+.poin-saldo-label{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.poin-saldo-value{font-size:42px;font-weight:800;line-height:1;margin-bottom:8px}
+.poin-unit{font-size:18px;font-weight:600;opacity:.9;letter-spacing:1px}
+.poin-saldo-hint{font-size:12px;opacity:.85;margin-top:6px}
+.poin-history-wrap{margin-top:20px}
+.poin-history-title{font-size:14px;font-weight:700;color:#444;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #f0f0f0}
+.poin-history-item{padding:12px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.poin-history-item:last-child{border-bottom:none}
+.poin-history-left{flex:1;min-width:0}
+.poin-history-tipe{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.tipe-claim_sales{background:#dcfce7;color:#166534}
+.tipe-isi_ulang{background:#dbeafe;color:#1e40af}
+.poin-history-keterangan{font-size:13px;color:#333;line-height:1.4;word-break:break-word}
+.poin-history-tanggal{font-size:11px;color:#999;margin-top:2px}
+.poin-history-poin{font-size:16px;font-weight:800;color:#16a34a;white-space:nowrap}
+.poin-empty{padding:24px;text-align:center;color:#999;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-header" id="heroHeader">
+  <div class="hero-top">
+    <div class="hero-brand">
+      <div class="hero-logo"><img src="data:image/png;base64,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" alt="Lion Parcel"></div>
+      <div>
+        <div class="hero-name" id="heroCompany">Lion Parcel</div>
+        <div class="hero-tag" id="heroTagline">Berani Diandelin</div>
+      </div>
+    </div>
+    <div class="hero-partner" id="heroPartner">Telkomsel</div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-title" id="heroProgramName">Lion Parcel x Telkomsel</div>
+    <div class="hero-sub">Berani Diandelin, Berani Sukses Bersama!</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="statAgen">3</div><div class="lbl">Total Agen</div></div>
+      <div class="hero-stat"><div class="num" id="statKlaim">25</div><div class="lbl">Total Klaim</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+
+<div id="landingSection" style="display: block;">
+  <div class="menu-wrap">
+    <div class="menu-title">Pilih Menu</div>
+    <div class="menu-sub">Silakan pilih layanan yang Anda butuhkan</div>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="showSection('formSection')">
+        <div class="menu-icon" style="background:#fff0f2">📋</div>
+        <div class="menu-info"><h3>Pendaftaran Agen</h3><p>Daftar sebagai agen baru dan dapatkan kode referral eksklusif</p></div>
+        <div class="menu-arr">›</div>
+      </div>
+      <div class="menu-card" onclick="showSection('claimSection')">
+        <div class="menu-icon" style="background:#e8f5e9">💰</div>
+        <div class="menu-info"><h3>Klaim Sales</h3><p>Klaim aktivitas kurir yang menggunakan kartu Telkomsel</p></div>
+        <div class="menu-arr">›</div>
+      </div>
+      <div class="menu-card" onclick="loadDashboard()">
+        <div class="menu-icon" style="background:#e6f1fb">📊</div>
+        <div class="menu-info"><h3>Dashboard &amp; Leaderboard</h3><p>Lihat statistik dan top agen bulan ini</p></div>
+        <div class="menu-arr">›</div>
+      </div>
+      <div class="menu-card" onclick="showSection('poinSection')">
+        <div class="menu-icon" style="background:#fff3cd">⭐</div>
+        <div class="menu-info">
+          <h3>Cek Poin Saya</h3>
+          <p>Lihat saldo POIN dan riwayat transaksi</p>
+        </div>
+        <div class="menu-arr">›</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- POIN SAYA -->
+<div id="poinSection" style="display:none">
+  <div class="card">
+    <div class="card-header">
+      <h2>⭐ Cek Poin Saya</h2>
+      <p>Masukkan kode agen untuk melihat saldo &amp; riwayat poin Anda</p>
+    </div>
+    <div class="card-body">
+      <div id="poinForm">
+        <div class="form-group">
+          <label for="poinKodeAgen">Kode Agen</label>
+          <input type="text" id="poinKodeAgen" placeholder="Contoh: HUDFUQBG32" style="text-transform:uppercase" autocomplete="off"/>
+          <div class="field-error" id="poinKodeAgenError"></div>
+        </div>
+        <button class="btn-primary" id="cekPoinBtn" onclick="cekPoin()">Cek Saldo Poin</button>
+        <button class="btn-secondary" style="margin-top:10px" onclick="showSection('landingSection')">← Kembali</button>
+      </div>
+
+      <div id="poinResult" style="display:none">
+        <div class="poin-saldo-wrap">
+          <div class="poin-agen-info">
+            <div class="poin-nama" id="poinNamaAgen">-</div>
+            <div class="poin-kode"><span class="kode-pill" id="poinKodeDisplay">-</span></div>
+          </div>
+          <div class="poin-saldo-box">
+            <div class="poin-saldo-label">Total Saldo POIN</div>
+            <div class="poin-saldo-value"><span id="poinSaldoNum">0</span> <span class="poin-unit">POIN</span></div>
+            <div class="poin-saldo-hint" id="poinSaldoHint">Kumpulkan poin dari setiap klaim sales kurir Anda!</div>
+          </div>
+        </div>
+
+        <div class="poin-history-wrap">
+          <div class="poin-history-title">📋 Riwayat Transaksi</div>
+          <div id="poinHistoryList"></div>
+        </div>
+
+        <div class="action-btns" style="margin-top:16px">
+          <button class="btn-secondary" onclick="resetPoinForm()">🔄 Cek Kode Lain</button>
+          <button class="btn-secondary" onclick="showSection('landingSection')">← Menu Utama</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="formSection" style="display:none">
+  <div class="card">
+    <div class="card-header"><h2>📋 Pendaftaran Agen Baru</h2><p>Isi data di bawah untuk bergabung</p></div>
+    <div class="card-body">
+      <div class="loading-overlay" id="formLoading"><div class="spinner"></div></div>
+      <button class="btn-outline" onclick="showSection('landingSection')">← Kembali</button>
+      <div class="kode-agen-wrap">
+        <div class="form-group" style="margin-bottom:0">
+          <label>🔑 Kode Agen Lion Parcel *</label>
+          <input type="text" id="kodeAgen" placeholder="MASUKKAN KODE AGEN RESMI" oninput="this.value=this.value.toUpperCase()">
+          <div class="field-error" id="kodeAgen_err"></div>
+          <div class="kode-agen-hint">⚠️ Kode ini diberikan oleh pihak Lion Parcel. Pastikan kode Anda benar sebelum mendaftar.</div>
+        </div>
+      </div>
+      <div class="form-group"><label>Nama PIC Agen *</label><input type="text" id="nama" placeholder="Nama lengkap PIC"><div class="field-error" id="nama_err"></div></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="email" placeholder="email@contoh.com"><div class="field-error" id="email_err"></div></div>
+      <div class="form-group"><label>Nomor WhatsApp Aktif *</label><input type="tel" id="noHP" placeholder="08xxxxxxxxxx"><div class="field-error" id="noHP_err"></div></div>
+      <div class="form-group"><label>Alamat Agen *</label><textarea id="alamat" placeholder="Nama jalan, nomor, RT/RW, kelurahan"></textarea><div class="field-error" id="alamat_err"></div></div>
+      <div class="form-group">
+        <label>Provinsi *</label>
+        <select id="provinsi" onchange="loadKota(this.value)"><option value="">-- Pilih Provinsi --</option><option value="11">ACEH</option><option value="12">SUMATERA UTARA</option><option value="13">SUMATERA BARAT</option><option value="14">RIAU</option><option value="15">JAMBI</option><option value="16">SUMATERA SELATAN</option><option value="17">BENGKULU</option><option value="18">LAMPUNG</option><option value="19">KEPULAUAN BANGKA BELITUNG</option><option value="21">KEPULAUAN RIAU</option><option value="31">DKI JAKARTA</option><option value="32">JAWA BARAT</option><option value="33">JAWA TENGAH</option><option value="34">DI YOGYAKARTA</option><option value="35">JAWA TIMUR</option><option value="36">BANTEN</option><option value="51">BALI</option><option value="52">NUSA TENGGARA BARAT</option><option value="53">NUSA TENGGARA TIMUR</option><option value="61">KALIMANTAN BARAT</option><option value="62">KALIMANTAN TENGAH</option><option value="63">KALIMANTAN SELATAN</option><option value="64">KALIMANTAN TIMUR</option><option value="65">KALIMANTAN UTARA</option><option value="71">SULAWESI UTARA</option><option value="72">SULAWESI TENGAH</option><option value="73">SULAWESI SELATAN</option><option value="74">SULAWESI TENGGARA</option><option value="75">GORONTALO</option><option value="76">SULAWESI BARAT</option><option value="81">MALUKU</option><option value="82">MALUKU UTARA</option><option value="91">PAPUA BARAT</option><option value="94">PAPUA</option></select>
+        <div class="field-error" id="provinsi_err"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Kota / Kabupaten *</label>
+          <select id="kota" onchange="loadKecamatan(this.value)" disabled=""><option value="">-- Pilih Kota --</option></select>
+          <div class="field-error" id="kota_err"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Kecamatan</label>
+          <select id="kecamatan" disabled=""><option value="">-- Pilih Kecamatan --</option></select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:10px"><label>Kode Pos</label><input type="text" id="kodePos" placeholder="Contoh: 12345" maxlength="5" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+      <div class="form-group"><label>Jumlah Kurir *</label><input type="number" id="jumlahKurir" placeholder="Contoh: 5" min="1"><div class="field-error" id="jumlahKurir_err"></div></div>
+      <div class="form-group">
+        <label>Kurir Sudah Pakai Telkomsel? *</label>
+        <div class="radio-row">
+          <div class="radio-opt" onclick="selectPakaiTsel(this,'Ya')"><input type="radio" name="pakaiTsel" value="Ya"> Ya, sudah</div>
+          <div class="radio-opt" onclick="selectPakaiTsel(this,'Belum')"><input type="radio" name="pakaiTsel" value="Belum"> Belum</div>
+        </div>
+      </div>
+      <div class="kurir-section" id="kurirSection">
+        <div class="kurir-header">📱 Nomor Kartu Perdana (Telkomsel)</div>
+        <div style="font-size:11px;color:#888;margin-bottom:8px;">Maksimal 10 Nomor</div>
+        <div id="kurirList"><div class="kurir-entry"><input type="tel" class="kurir-input" placeholder="08xxxxxxxxxx (Kurir 1)" oninput="checkDupKurir(this)" onblur="checkDupKurir(this)"><button class="remove-kurir" onclick="removeKurir(this)">✕</button></div></div>
+        <button class="add-kurir-btn" onclick="addKurir()">+ Tambah Nomor Kurir</button>
+      </div>
+      <button class="btn-primary" onclick="submitPendaftaran()">Daftar Sekarang 🚀</button>
+      <div class="error-box" id="errorBox"></div>
+    </div>
+  </div>
+</div>
+
+<div id="successSection" style="display:none">
+  <div class="card">
+    <div class="card-body">
+      <div class="success-wrap">
+        <div class="success-icon-big">🎉</div>
+        <h2>Pendaftaran Berhasil!</h2>
+        <p class="sub">Selamat! Anda resmi terdaftar. Gunakan kode referral di bawah untuk merekrut kurir.</p>
+        <div class="code-box">
+          <div class="code-label">Kode Referral Anda</div>
+          <div class="code-pill"><span id="referralCode">-</span></div>
+          <div class="code-hint">Bagikan kode ini ke kurir Anda</div>
+        </div>
+        <div class="action-btns">
+          <button class="btn-copy" id="copyBtn" onclick="copyCode()"><span id="copyIcon">📋</span><span id="copyText">Salin Kode</span></button>
+          <button class="btn-wa" onclick="shareWA()">💬 Share WA</button>
+        </div>
+        <div class="email-note">📧 Detail &amp; kode referral sudah dikirim ke email Anda.</div>
+        <button class="btn-secondary" onclick="showSection('landingSection')">← Kembali ke Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="claimSection" style="display: none;">
+  <div class="card">
+    <div class="card-header"><h2>💰 Klaim Sales</h2><p>Input aktivasi kurir Telkomsel Anda</p></div>
+    <div class="card-body">
+      <div class="loading-overlay" id="claimLoading"><div class="spinner"></div></div>
+      <button class="btn-outline" onclick="showSection('landingSection')">← Kembali</button>
+      <div class="form-group"><label>Kode Referral *</label><input type="text" id="claimKodeReferral" placeholder="Masukkan kode referral Anda"></div>
+      <div class="form-group"><label>Nomor Kartu Perdana (Telkomsel) *</label><input type="tel" id="claimNoHP" placeholder="08xxxxxxxxxx"></div>
+      <button class="btn-primary" id="claimBtn" onclick="submitClaim()">Klaim Sekarang 💰</button>
+      <div class="error-box" id="claimErrorBox" style="display: none;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="claimSuccessSection" style="display: none;">
+  <div class="card">
+    <div class="card-body">
+      <div class="success-wrap">
+        <div class="success-icon-big">✅</div>
+        <h2>Klaim Berhasil!</h2>
+        <p class="sub">Penjualan Anda telah berhasil diklaim dan sedang diproses untuk validasi.</p>
+        <div style="background:#f9f9f9;border-radius:12px;padding:14px;margin-bottom:16px;text-align:left">
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><span style="color:#888">Kode Agen</span><span style="font-weight:700" id="claimNamaDisplay"></span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><span style="color:#888">Kode Referral Agen</span><span style="font-weight:700" id="claimKodeDisplay"></span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;font-size:13px"><span style="color:#888">No Kartu Perdana</span><span style="font-weight:700" id="claimHPDisplay"></span></div>
+        </div>
+        <p id="claimMotivasi" style="font-style:italic;color:#e8462e;font-size:13px;margin:0 0 16px;font-weight:600;text-align:center;display:block;"></p>
+        <button class="btn-secondary" onclick="showSection('landingSection');resetClaim()">← Kembali ke Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dashboardSection" style="display:none">
+  <div style="padding:8px 12px"><button class="btn-outline" onclick="showSection('landingSection')">← Kembali</button></div>
+  <div class="card" style="margin-top:0">
+    <div class="card-header"><h2>📊 Dashboard Program</h2><p>Statistik &amp; performa bulan ini</p></div>
+    <div class="card-body" id="dashboardBody"><div style="text-align:center;padding:20px;color:#888">Memuat data...</div></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script>
+var _code='';
+var APPS_URL='https://script.google.com/macros/s/AKfycbyXnJaEBqUN8OAemxAoXXxAg2NRbEH9Jw2sYhNK2pyGXIrFfT4wblyqqACzYRBNE8BF/exec';
+var _cbCount=0;
+
+// Cache helper - simpan data 5 menit
+var _cache={};
+function cacheGet(key){try{var d=_cache[key];if(d&&(Date.now()-d.t)<300000)return d.v;}catch(e){}return null;}
+function cacheSet(key,val){try{_cache[key]={v:val,t:Date.now()};}catch(e){}}
+
+function jsonp(params,onSuccess,onError){
+  var cbName='_cb'+(++_cbCount)+'_'+Date.now();var timeout;
+  window[cbName]=function(data){clearTimeout(timeout);delete window[cbName];var s=document.getElementById(cbName+'_s');if(s)s.remove();onSuccess(data);};
+  timeout=setTimeout(function(){delete window[cbName];var s=document.getElementById(cbName+'_s');if(s)s.remove();onError(new Error('Timeout'));},10000);
+  params.callback=cbName;
+  var url=APPS_URL+'?'+new URLSearchParams(params).toString();
+  var script=document.createElement('script');script.id=cbName+'_s';script.src=url;
+  script.onerror=function(){clearTimeout(timeout);delete window[cbName];onError(new Error('Gagal terhubung.'));};
+  document.head.appendChild(script);
+}
+
+function showSection(id){
+  ['landingSection','formSection','successSection','claimSection','claimSuccessSection','dashboardSection']
+    .forEach(function(s){var el=document.getElementById(s);if(el)el.style.display='none';});
+  var t=document.getElementById(id);if(t)t.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+function validateEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+function validatePhone(v){return /^(08[0-9]{8,12}|628[0-9]{8,11})$/.test(v);}
+function showFieldError(id,msg){var e=document.getElementById(id+'_err');var i=document.getElementById(id);if(e){e.textContent=msg;e.style.display='block';}if(i)i.classList.add('err');}
+function clearFieldError(id){var e=document.getElementById(id+'_err');var i=document.getElementById(id);if(e){e.textContent='';e.style.display='none';}if(i)i.classList.remove('err');}
+function clearAllErrors(){['kodeAgen','nama','email','noHP','alamat','provinsi','kota','jumlahKurir'].forEach(clearFieldError);}
+
+function selectPakaiTsel(el,val){
+  document.querySelectorAll('.radio-opt').forEach(function(o){o.classList.remove('selected');});
+  el.classList.add('selected');
+  document.getElementById('kurirSection').className='kurir-section'+(val==='Ya'?' active':'');
+}
+function addKurir(){
+  var list=document.getElementById('kurirList');
+  var n=list.querySelectorAll('.kurir-entry').length;
+  if(n>=10){showToast('Maksimal 10 nomor kurir');return;}
+  var div=document.createElement('div');
+  div.className='kurir-entry';
+  div.innerHTML='<input type="tel" class="kurir-input" placeholder="08xxxxxxxxxx (Kurir '+(n+1)+')" oninput="checkDupKurir(this)" onblur="checkDupKurir(this)"/><button class="remove-kurir" onclick="removeKurir(this)">✕</button>';
+  list.appendChild(div);
+  updateKurirPlaceholders();
+}
+function updateKurirPlaceholders(){
+  var inputs=document.querySelectorAll('.kurir-input');
+  inputs.forEach(function(el,i){el.placeholder='08xxxxxxxxxx (Kurir '+(i+1)+')';});
+}
+function checkDupKurir(inp){
+  var val=inp.value.trim();
+  if(!val)return;
+  var all=document.querySelectorAll('.kurir-input');
+  var count=0;
+  all.forEach(function(el){if(el.value.trim()===val)count++;});
+  if(count>1){
+    inp.style.borderColor='#e53935';
+    inp.title='Nomor ini sudah dimasukkan!';
+  } else {
+    inp.style.borderColor='';
+    inp.title='';
+  }
+}
+function hasDupKurir(){
+  var all=document.querySelectorAll('.kurir-input');
+  var seen={};var dup=false;
+  all.forEach(function(el){
+    var v=el.value.trim();
+    if(!v)return;
+    if(seen[v]){dup=true;el.style.borderColor='#e53935';}
+    else seen[v]=true;
+  });
+  return dup;
+}
+function removeKurir(btn){var list=document.getElementById('kurirList');if(list.querySelectorAll('.kurir-entry').length>1){btn.parentElement.remove();updateKurirPlaceholders();}}
+
+function loadProvinsi(){
+  var sel=document.getElementById('provinsi');if(!sel)return;
+  fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+    .then(function(r){return r.json();})
+    .then(function(data){sel.innerHTML='<option value="">-- Pilih Provinsi --</option>';data.forEach(function(p){sel.innerHTML+='<option value="'+p.id+'">'+p.name+'</option>';});})
+    .catch(function(){var prov=[{id:'31',name:'DKI JAKARTA'},{id:'32',name:'JAWA BARAT'},{id:'33',name:'JAWA TENGAH'},{id:'34',name:'DI YOGYAKARTA'},{id:'35',name:'JAWA TIMUR'},{id:'36',name:'BANTEN'},{id:'51',name:'BALI'},{id:'12',name:'SUMATERA UTARA'},{id:'61',name:'KALIMANTAN BARAT'},{id:'73',name:'SULAWESI SELATAN'}];sel.innerHTML='<option value="">-- Pilih Provinsi --</option>';prov.forEach(function(p){sel.innerHTML+='<option value="'+p.id+'">'+p.name+'</option>';});});
+}
+function loadKota(provId){
+  var sel=document.getElementById('kota');var kecSel=document.getElementById('kecamatan');
+  sel.disabled=true;sel.innerHTML='<option value="">Memuat...</option>';
+  kecSel.disabled=true;kecSel.innerHTML='<option value="">-- Pilih Kecamatan --</option>';
+  document.getElementById('kodePos').value='';
+  if(!provId){sel.innerHTML='<option value="">-- Pilih Kota --</option>';return;}
+  fetch('https://www.emsifa.com/api-wilayah-indonesia/api/regencies/'+provId+'.json')
+    .then(function(r){return r.json();})
+    .then(function(data){sel.innerHTML='<option value="">-- Pilih Kota/Kab --</option>';data.forEach(function(k){sel.innerHTML+='<option value="'+k.id+'">'+k.name+'</option>';});sel.disabled=false;})
+    .catch(function(){sel.innerHTML='<option value="">Gagal memuat</option>';});
+}
+function loadKecamatan(kotaId){
+  var sel=document.getElementById('kecamatan');sel.disabled=true;sel.innerHTML='<option value="">Memuat...</option>';
+  if(!kotaId){sel.innerHTML='<option value="">-- Pilih Kecamatan --</option>';return;}
+  fetch('https://www.emsifa.com/api-wilayah-indonesia/api/districts/'+kotaId+'.json')
+    .then(function(r){return r.json();})
+    .then(function(data){sel.innerHTML='<option value="">-- Pilih Kecamatan --</option>';data.forEach(function(k){sel.innerHTML+='<option value="'+k.id+'">'+k.name+'</option>';});sel.disabled=false;})
+    .catch(function(){sel.disabled=false;sel.innerHTML='<option value="">Gagal memuat</option>';});
+}
+
+function submitPendaftaran(){
+  var btn=document.querySelector('#formSection .btn-primary');
+  var errBox=document.getElementById('errorBox');errBox.style.display='none';clearAllErrors();
+  var nama=document.getElementById('nama').value.trim();
+  var email=document.getElementById('email').value.trim();
+  var noHP=document.getElementById('noHP').value.trim();
+  var alamat=document.getElementById('alamat').value.trim();
+  var provinsiEl=document.getElementById('provinsi');
+  var kotaEl=document.getElementById('kota');
+  var kecamatanEl=document.getElementById('kecamatan');
+  var provinsiStr=provinsiEl.options[provinsiEl.selectedIndex]?.text||'';
+  var kotaStr=kotaEl.options[kotaEl.selectedIndex]?.text||'';
+  var kecamatanStr=kecamatanEl.options[kecamatanEl.selectedIndex]?.text||'';
+  var kodePos=document.getElementById('kodePos').value.trim();
+  var jumlahKurir=document.getElementById('jumlahKurir').value.trim();
+  var pakaiTselEl=document.querySelector('.radio-opt.selected input');
+  var pakaiTsel=pakaiTselEl?pakaiTselEl.value:'';
+  var valid=true;
+  var kodeAgen=document.getElementById('kodeAgen').value.trim().toUpperCase();
+  if(!kodeAgen){showFieldError('kodeAgen','Kode Agen wajib diisi');valid=false;}
+  else if(kodeAgen.length<4){showFieldError('kodeAgen','Kode Agen minimal 4 karakter');valid=false;}
+  if(!nama){showFieldError('nama','Nama wajib diisi');valid=false;}
+  if(!email){showFieldError('email','Email wajib diisi');valid=false;}
+  else if(!validateEmail(email)){showFieldError('email','Format email tidak valid');valid=false;}
+  if(!noHP){showFieldError('noHP','Nomor HP wajib diisi');valid=false;}
+  else if(!validatePhone(noHP)){showFieldError('noHP','Format tidak valid. Gunakan: 08xxxxxxxxxx');valid=false;}
+  if(!alamat){showFieldError('alamat','Alamat wajib diisi');valid=false;}
+  if(!provinsiEl.value){showFieldError('provinsi','Provinsi wajib dipilih');valid=false;}
+  if(!kotaEl.value){showFieldError('kota','Kota/Kabupaten wajib dipilih');valid=false;}
+  if(!jumlahKurir||parseInt(jumlahKurir)<1){showFieldError('jumlahKurir','Jumlah kurir minimal 1');valid=false;}
+  if(!pakaiTsel){errBox.textContent='⚠️ Pilih apakah kurir sudah pakai Telkomsel.';errBox.style.display='block';valid=false;}
+  if(!valid)return;
+  var kurirInputs=document.querySelectorAll('.kurir-input');var kurirNomor=[];
+  kurirInputs.forEach(function(inp){if(inp.value.trim())kurirNomor.push(inp.value.trim());});
+  if(hasDupKurir()){errBox.textContent='⚠️ Terdapat nomor kurir yang sama. Setiap nomor kurir harus unik.';errBox.style.display='block';return;}
+  // Pastikan max 10
+  if(kurirNomor.length>10){errBox.textContent='⚠️ Maksimal 10 nomor kurir.';errBox.style.display='block';return;}
+    btn.disabled=true;btn.textContent='Mengirim... ⏳';
+  document.getElementById('formLoading').classList.add('show');
+  jsonp({action:'submitForm',kodeAgen:kodeAgen,nama:nama,email:email,noHP:noHP,alamat:alamat,provinsiStr:provinsiStr,kotaStr:kotaStr,kecamatanStr:kecamatanStr,kodePos:kodePos,jumlahKurir:jumlahKurir,pakaiTsel:pakaiTsel,kurir1:kurirNomor[0]||'',kurir2:kurirNomor[1]||'',kurir3:kurirNomor[2]||'',kurir4:kurirNomor[3]||'',kurir5:kurirNomor[4]||'',kurir6:kurirNomor[5]||'',kurir7:kurirNomor[6]||'',kurir8:kurirNomor[7]||'',kurir9:kurirNomor[8]||'',kurir10:kurirNomor[9]||''},
+    function(result){
+      document.getElementById('formLoading').classList.remove('show');
+      if(result&&result.success===false){errBox.textContent='⚠️ '+(result.message||'Terjadi kesalahan');errBox.style.display='block';btn.disabled=false;btn.textContent='Daftar Sekarang 🚀';}
+      else{_code=result;document.getElementById('referralCode').textContent=_code;showSection('successSection');}
+    },
+    function(e){document.getElementById('formLoading').classList.remove('show');errBox.textContent='⚠️ '+e.message;errBox.style.display='block';btn.disabled=false;btn.textContent='Daftar Sekarang 🚀';}
+  );
+}
+
+function submitClaim(){
+  var btn=document.getElementById('claimBtn');var errBox=document.getElementById('claimErrorBox');errBox.style.display='none';
+  var kodeReferral=document.getElementById('claimKodeReferral').value.trim().toUpperCase();
+  var noHPKurir=document.getElementById('claimNoHP').value.trim();
+  if(!kodeReferral){errBox.textContent='⚠️ Kode referral wajib diisi.';errBox.style.display='block';return;}
+  if(!noHPKurir||!validatePhone(noHPKurir)){errBox.textContent='⚠️ Format HP tidak valid.';errBox.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Memproses... ⏳';
+  document.getElementById('claimLoading').classList.add('show');
+  jsonp({action:'claimSales',kodeReferral:kodeReferral,noHPKurir:noHPKurir},
+    function(result){
+      document.getElementById('claimLoading').classList.remove('show');
+      if(result.success){document.getElementById('claimNamaDisplay').textContent=result.kodeAgen||result.nama;document.getElementById('claimKodeDisplay').textContent=kodeReferral;document.getElementById('claimHPDisplay').textContent=noHPKurir;showSection('claimSuccessSection');var _ml=['🚀 Keren! Terus semangat, setiap klaim adalah langkah menuju target!','🏆 Mantap! Konsisten adalah kunci, ayo kejar lebih banyak lagi!','💪 Luar biasa! Setiap tetes keringat terbayar, keep going!','⭐ Hebat! Semakin banyak klaim, semakin dekat ke puncak!','🔥 Semangat! Rezekimu sudah dijaga, teruslah bergerak!'];var _me=document.getElementById('claimMotivasi');if(_me)_me.textContent=_ml[Math.floor(Math.random()*_ml.length)];}
+      else{errBox.textContent='⚠️ '+(result.message||'Kode tidak ditemukan');errBox.style.display='block';btn.disabled=false;btn.textContent='Klaim Sekarang 💰';}
+    },
+    function(e){document.getElementById('claimLoading').classList.remove('show');errBox.textContent='⚠️ '+e.message;errBox.style.display='block';btn.disabled=false;btn.textContent='Klaim Sekarang 💰';}
+  );
+}
+function resetClaim(){document.getElementById('claimKodeReferral').value='';document.getElementById('claimNoHP').value='';document.getElementById('claimErrorBox').style.display='none';var btn=document.getElementById('claimBtn');if(btn){btn.disabled=false;btn.textContent='Klaim Sekarang 💰';}}
+
+function loadDashboard(){
+  showSection('dashboardSection');
+  var body=document.getElementById('dashboardBody');
+
+  // Tampil dari cache dulu kalau ada (langsung tanpa loading)
+  var cachedStats = cacheGet('stats');
+  if(cachedStats){
+    renderDashboard(cachedStats, '');
+  } else {
+    body.innerHTML='<div style="text-align:center;padding:30px;color:#888"><div style="font-size:28px;margin-bottom:8px">⏳</div><div style="font-size:13px">Memuat data...</div></div>';
+  }
+
+  // Fetch terbaru di background, update kalau berhasil
+  jsonp({action:'getStats'},function(stats){
+    cacheSet('stats', stats);
+    renderDashboard(stats, '');
+  },function(e){
+    if(!cachedStats){
+      body.innerHTML='<div style="color:#c00;font-size:13px;padding:16px;text-align:center">Gagal memuat data.<br><button onclick="loadDashboard()" style="margin-top:8px;padding:8px 20px;background:#E8213C;color:#fff;border:none;border-radius:20px;font-size:13px;cursor:pointer">Coba Lagi</button></div>';
+    }
+  });
+}
+
+function renderDashboard(stats, filterBulan){
+  var body=document.getElementById('dashboardBody');
+
+  // === STATS GRID ===
+  var statsHtml='<div class="stats-grid">'
+    +'<div class="stat-card"><div class="stat-num">'+( stats.totalAgen||0)+'</div><div class="stat-lbl">Total Agen</div></div>'
+    +'<div class="stat-card"><div class="stat-num" style="color:#22c55e">'+( stats.agenAktif||0)+'</div><div class="stat-lbl">Agen Aktif</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+( stats.totalKlaim||0)+'</div><div class="stat-lbl">Total Klaim</div></div>'
+    +'<div class="stat-card"><div class="stat-num" style="color:#E8213C">'+( stats.validatedKlaim||0)+'</div><div class="stat-lbl">Validated Claim</div></div>'
+    +'</div>';
+
+  // Generate opsi bulan: 2 bulan ke depan + 11 bulan ke belakang
+  var now = new Date();
+  var monthOptions = '<option value="">Semua Bulan</option>';
+  for(var m=-2; m<12; m++){
+    var d = new Date(now.getFullYear(), now.getMonth()-m, 1);
+    var mm = ('0'+(d.getMonth()+1)).slice(-2);
+    var yyyy = d.getFullYear();
+    var val = mm+'/'+yyyy;
+    var label = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()]+' '+yyyy;
+    monthOptions += '<option value="'+val+'"'+(val===filterBulan?' selected':'')+'>'+label+'</option>';
+  }
+
+  // === LEADERBOARD HEADER dengan dropdown ===
+  var lbHeader = '<div style="margin-top:20px">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'
+    +'<div style="display:flex;align-items:center;gap:8px">'
+    +'<span style="font-size:18px">🏆</span>'
+    +'<span style="font-size:14px;font-weight:800;color:#1a1a1a">Leaderboard Top Agen</span>'
+    +'</div>'
+    +'<select id="lbFilterBulan" onchange="filterLeaderboard(this.value)" style="font-size:11px;padding:5px 8px;border:1.5px solid #E8213C;border-radius:20px;color:#E8213C;background:#fff;font-weight:600;cursor:pointer;outline:none">'
+    +monthOptions
+    +'</select>'
+    +'</div>';
+
+  // Simpan stats untuk dipakai ulang saat filter
+  window._dashStats = stats;
+
+  // Load leaderboard dengan filter
+  var lbBody = document.createElement('div');
+  lbBody.id = 'lbContent';
+  lbBody.innerHTML = '<div style="text-align:center;padding:16px;color:#aaa;font-size:13px">⏳ Memuat leaderboard...</div>';
+
+  body.innerHTML = statsHtml + lbHeader + '</div>';
+  body.querySelector('[style*="margin-top:20px"]').appendChild(lbBody);
+  body.querySelector('[style*="margin-top:20px"]').insertAdjacentHTML('beforeend', '</div>');
+
+  loadLeaderboard(filterBulan);
+}
+
+function loadLeaderboard(filterBulan){
+  var lbContent = document.getElementById('lbContent');
+  if(!lbContent) return;
+
+  var cacheKey = 'lb_'+(filterBulan||'all');
+  var cached = cacheGet(cacheKey);
+  if(cached){
+    renderLeaderboard(cached, filterBulan);
+  } else {
+    lbContent.innerHTML = '<div style="text-align:center;padding:16px;color:#aaa;font-size:13px">⏳ Memuat...</div>';
+  }
+
+  var params = {action:'getLeaderboard'};
+  if(filterBulan) params.bulan = filterBulan;
+
+  jsonp(params, function(lb){
+    cacheSet(cacheKey, lb);
+    renderLeaderboard(lb, filterBulan);
+  }, function(e){
+    if(!cached){
+      var lbContent2 = document.getElementById('lbContent');
+      if(lbContent2) lbContent2.innerHTML = '<div style="color:#c00;font-size:13px;padding:8px;text-align:center">Gagal load.<br><button onclick="loadLeaderboard(\''+filterBulan+'\')" style="margin-top:6px;padding:6px 16px;background:#E8213C;color:#fff;border:none;border-radius:16px;font-size:12px;cursor:pointer">Coba Lagi</button></div>';
+    }
+  });
+}
+
+function renderLeaderboard(lb, filterBulan){
+  var lbContent = document.getElementById('lbContent');
+  if(!lbContent) return;
+  var html = '';
+  if(lb.data&&lb.data.length){
+    lb.data.forEach(function(row,i){
+      var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+      var bgColor=i===0?'linear-gradient(135deg,#fff9e6,#fff3cc)':i===1?'linear-gradient(135deg,#f5f5f5,#ebebeb)':i===2?'linear-gradient(135deg,#fff4f0,#ffe8e0)':'#fff';
+      var borderColor=i===0?'#f0b429':i===1?'#aaa':i===2?'#E8213C':'#f0f0f0';
+      var rankBg=i===0?'#f0b429':i===1?'#aaa':i===2?'#E8213C':'#e8e8e8';
+      var rankColor=i<3?'#fff':'#555';
+      var barWidth=lb.data[0].totalKlaim>0?Math.round((row.totalKlaim/lb.data[0].totalKlaim)*100):0;
+      html+='<div style="background:'+bgColor+';border:1.5px solid '+borderColor+';border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px">'
+        +'<div style="min-width:28px;height:28px;border-radius:8px;background:'+rankBg+';color:'+rankColor+';font-size:'+(i<3?'16':'13')+'px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i<3?medal:(i+1))+'</div>'
+        +'<div style="flex:1;min-width:0">'
+        +'<div style="font-size:13px;font-weight:700;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(row.nama||'-')+'</div>'
+        +'<div style="font-size:10px;color:#888;margin-top:1px">'+(row.kodeRef||'')+'</div>'
+        +'<div style="margin-top:5px;height:4px;background:#e8e8e8;border-radius:2px"><div style="height:4px;background:'+borderColor+';border-radius:2px;width:'+barWidth+'%"></div></div>'
+        +'</div>'
+        +'<div style="text-align:center;flex-shrink:0">'
+        +'<div style="font-size:18px;font-weight:800;color:'+(i===0?'#f0b429':i===1?'#999':i===2?'#E8213C':'#333')+'">'+(row.totalKlaim||0)+'</div>'
+        +'<div style="font-size:10px;color:#aaa">klaim</div>'
+        +'<div style="font-size:11px;font-weight:600;color:#22c55e;margin-top:2px">'+(row.validKlaim||0)+' ✓</div>'
+        +'</div>'
+        +'</div>';
+    });
+    if(lb.data.length>=3){
+      html+='<div style="text-align:center;margin-top:12px">'
+        +'<button onclick="showAllLeaderboard()" style="background:none;border:1.5px solid #E8213C;color:#E8213C;padding:10px 24px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;width:100%">'
+        +'📊 Tampilkan Semua Ranking</button>'
+        +'</div>';
+    }
+  }else{
+    html='<div style="text-align:center;padding:24px 16px;color:#aaa">'
+      +'<div style="font-size:32px;margin-bottom:8px">📭</div>'
+      +'<div style="font-size:13px">Belum ada data'+(filterBulan?' untuk bulan ini':'')+'</div>'
+      +'</div>';
+  }
+  window._lbData = lb.data;
+  lbContent.innerHTML = html;
+}
+
+function filterLeaderboard(bulan){
+  loadLeaderboard(bulan);
+}
+
+function copyCode(){navigator.clipboard.writeText(_code).then(function(){var btn=document.getElementById('copyBtn');document.getElementById('copyIcon').textContent='✅';document.getElementById('copyText').textContent='Tersalin!';btn.classList.add('copied');setTimeout(function(){document.getElementById('copyIcon').textContent='📋';document.getElementById('copyText').textContent='Salin Kode';btn.classList.remove('copied');},2500);});}
+function shareWA(){var msg=encodeURIComponent('🎉 Halo! Saya baru bergabung sebagai agen *Lion Parcel x Telkomsel*\n\nKode Referral: *'+_code+'*\n\n👉 Daftar sekarang!');window.open('https://wa.me/?text='+msg,'_blank');}
+
+function showAllLeaderboard(){
+  var data = window._lbData || [];
+  if(!data.length){ showToast('Belum ada data leaderboard'); return; }
+
+  var rows = '';
+  data.forEach(function(row,i){
+    var medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+    var rankBg = i===0?'#f0b429':i===1?'#aaa':i===2?'#E8213C':'#e8e8e8';
+    var rankColor = i<3?'#fff':'#555';
+    var barWidth = data[0].totalKlaim>0?Math.round((row.totalKlaim/data[0].totalKlaim)*100):0;
+    rows += '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0">'
+      +'<div style="min-width:28px;height:28px;border-radius:8px;background:'+rankBg+';color:'+rankColor+';font-size:'+(i<3?'15':'12')+'px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i<3?medal:(i+1))+'</div>'
+      +'<div style="flex:1;min-width:0">'
+      +'<div style="font-size:13px;font-weight:700;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(row.nama||'-')+'</div>'
+      +'<div style="font-size:10px;color:#888">'+(row.kodeRef||'')+'</div>'
+      +'<div style="margin-top:4px;height:3px;background:#f0f0f0;border-radius:2px"><div style="height:3px;background:#E8213C;border-radius:2px;width:'+barWidth+'%"></div></div>'
+      +'</div>'
+      +'<div style="text-align:right;flex-shrink:0">'
+      +'<div style="font-size:15px;font-weight:800;color:#1a1a1a">'+(row.totalKlaim||0)+'</div>'
+      +'<div style="font-size:10px;color:#aaa">klaim</div>'
+      +'<div style="font-size:11px;font-weight:600;color:#22c55e">'+(row.validKlaim||0)+' ✓</div>'
+      +'</div>'
+      +'</div>';
+  });
+
+  var modal = document.getElementById('lbModal');
+  if(!modal){
+    modal = document.createElement('div');
+    modal.id = 'lbModal';
+    modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+    modal.innerHTML = '<div style="background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column">'
+      +'<div style="padding:16px 20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">'
+      +'<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🏆</span><span style="font-size:15px;font-weight:800;color:#1a1a1a">Semua Ranking Agen</span></div>'
+      +'<button onclick="document.getElementById(\'lbModal\').remove()" style="background:#f0f0f0;border:none;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>'
+      +'</div>'
+      +'<div id="lbModalBody" style="overflow-y:auto;padding:0 20px 20px;flex:1"></div>'
+      +'</div>';
+    modal.addEventListener('click', function(e){ if(e.target===modal) modal.remove(); });
+    document.body.appendChild(modal);
+  }
+  document.getElementById('lbModalBody').innerHTML = rows;
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  // Hero stats: tampil dari cache dulu, lalu update dari server
+  var cached = cacheGet('stats');
+  if(cached){
+    document.getElementById('statAgen').textContent=cached.totalAgen||0;
+    document.getElementById('statKlaim').textContent=cached.totalKlaim||0;
+  }
+  jsonp({action:'getStats'},function(stats){
+    cacheSet('stats', stats);
+    document.getElementById('statAgen').textContent=stats.totalAgen||0;
+    document.getElementById('statKlaim').textContent=stats.totalKlaim||0;
+  },function(){
+    // Sudah ada cache, diam saja
+  });
+  var emailEl=document.getElementById('email');var noHPEl=document.getElementById('noHP');
+  if(emailEl){emailEl.addEventListener('blur',function(){if(this.value.trim()&&!validateEmail(this.value.trim()))showFieldError('email','Format email tidak valid');else clearFieldError('email');});emailEl.addEventListener('input',function(){if(validateEmail(this.value.trim()))clearFieldError('email');});}
+  if(noHPEl){noHPEl.addEventListener('blur',function(){if(this.value.trim()&&!validatePhone(this.value.trim()))showFieldError('noHP','Format tidak valid. Gunakan: 08xxxxxxxxxx');else clearFieldError('noHP');});noHPEl.addEventListener('input',function(){if(validatePhone(this.value.trim()))clearFieldError('noHP');});}
+});
+
+// ============================================================
+// MILESTONE 5: Cek Poin Saya
+// ============================================================
+function cekPoin(){
+  var kode = (document.getElementById('poinKodeAgen').value || '').trim().toUpperCase();
+  var errEl = document.getElementById('poinKodeAgenError');
+  var btn = document.getElementById('cekPoinBtn');
+  errEl.textContent = '';
+  errEl.style.display = 'none';
+
+  if(!kode){
+    errEl.textContent = '⚠️ Masukkan kode agen.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Memuat...';
+
+  jsonp({action:'getPoin', kodeAgen:kode}, function(result){
+    btn.disabled = false;
+    btn.textContent = 'Cek Saldo Poin';
+    if(result && result.success){
+      renderPoinResult(result);
+    } else {
+      errEl.textContent = '⚠️ ' + (result && result.message ? result.message : 'Gagal memuat data.');
+      errEl.style.display = 'block';
+    }
+  }, function(err){
+    btn.disabled = false;
+    btn.textContent = 'Cek Saldo Poin';
+    errEl.textContent = '⚠️ Koneksi gagal: ' + (err && err.message ? err.message : 'unknown');
+    errEl.style.display = 'block';
+  });
+}
+
+function renderPoinResult(data){
+  document.getElementById('poinForm').style.display = 'none';
+  document.getElementById('poinResult').style.display = 'block';
+  document.getElementById('poinNamaAgen').textContent = data.namaAgen || '-';
+  document.getElementById('poinKodeDisplay').textContent = data.kodeAgen || '-';
+  document.getElementById('poinSaldoNum').textContent = (data.saldo || 0).toLocaleString('id-ID');
+
+  var hintEl = document.getElementById('poinSaldoHint');
+  if((data.saldo || 0) === 0){
+    hintEl.textContent = 'Belum ada poin. Kumpulkan dari setiap klaim valid kurir Anda!';
+  } else {
+    hintEl.textContent = 'Total dari ' + data.totalEntries + ' transaksi';
+  }
+
+  var listEl = document.getElementById('poinHistoryList');
+  if(!data.history || data.history.length === 0){
+    listEl.innerHTML = '<div class="poin-empty">📭 Belum ada riwayat transaksi.</div>';
+    return;
+  }
+
+  var html = '';
+  data.history.forEach(function(item){
+    var tipeClass = 'tipe-' + (item.tipe || 'claim_sales');
+    var tipeLabel = item.tipe === 'isi_ulang' ? '💰 Isi Ulang' : '✓ Klaim Sales';
+    var poinDisplay = '+' + (item.poin || 0);
+    html += '<div class="poin-history-item">' +
+            '<div class="poin-history-left">' +
+              '<span class="poin-history-tipe ' + tipeClass + '">' + tipeLabel + '</span>' +
+              '<div class="poin-history-keterangan">' + (item.keterangan || '-') + '</div>' +
+              '<div class="poin-history-tanggal">' + (item.tanggal || '-') + '</div>' +
+            '</div>' +
+            '<div class="poin-history-poin">' + poinDisplay + '</div>' +
+          '</div>';
+  });
+  listEl.innerHTML = html;
+}
+
+function resetPoinForm(){
+  document.getElementById('poinKodeAgen').value = '';
+  document.getElementById('poinKodeAgenError').textContent = '';
+  document.getElementById('poinKodeAgenError').style.display = 'none';
+  document.getElementById('poinForm').style.display = 'block';
+  document.getElementById('poinResult').style.display = 'none';
+}
+</script>
+
+<!-- end --><div id="claude-static-indicator-container" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; margin-right: 8px;">
+        <path d="M3.13946 10.6399L6.28757 8.87462L6.37405 8.73821L6.28757 8.6339H6.13189L5.60432 8.6018L3.80541 8.55366L2.24865 8.48947L0.735135 8.40923H0.492973L0.354595 8.32899L0.181622 8.1685L0.0345946 8.01605L0 7.85557L0.0345946 7.62287L0.138378 7.44634L0.224865 7.40622H0.354595L0.812973 7.44634L1.82486 7.51856L3.34703 7.62287L4.44541 7.68706L6.08 7.85557H6.33946L6.37405 7.75125L6.28757 7.68706L6.21838 7.62287L4.64432 6.55567L2.94054 5.4323L2.04973 4.78235L1.57405 4.45336L1.33189 4.14845L1.22811 3.92377L1.17622 3.69107L1.22811 3.47442L1.33189 3.28185L1.46162 3.13741L1.66054 2.99298H1.87676L2.24865 3.0331L2.39568 3.07322L2.99243 3.53059L4.26378 4.51755L5.92432 5.73721L6.16649 5.93781H6.27892V5.82548L6.16649 5.64092L5.26703 4.01204L4.30703 2.35105L3.87459 1.66098L3.76216 1.25176C3.7391 1.16082 3.69297 0.977332 3.69297 0.970913V0.762287L3.77946 0.505517L3.93513 0.240722L4.18595 0.0882648L4.4627 0H4.67892L4.83459 0.0240722L5.12865 0.0882648L5.4054 0.328987L5.82054 1.27583L6.48649 2.76028L7.52432 4.78235L7.82703 5.38415L7.99135 5.93781L8.05189 6.10632H8.15567V6.01003L8.24216 4.87061L8.39784 3.47442L8.55351 1.67703L8.6054 1.17151L8.85622 0.561685L8.9773 0.417252L9.21946 0.232698H9.35784L9.74703 0.417252L9.97189 0.665998L10.067 0.874624L10.0238 1.17151L9.83351 2.40722L9.46162 4.34102L9.21946 5.64092H9.35784L9.52216 5.47242L10.1795 4.60582L11.2778 3.22568L11.7622 2.68004L12.333 2.07823L12.6962 1.78937L13.0162 1.67703L13.3881 1.78937L13.7168 2.06219L13.8897 2.54363V2.76028L13.6649 3.32197L12.9557 4.22066L12.3676 4.98295L12.0043 5.56871L11.0011 7.02106V7.08526H11.1741L13.0768 6.67603L14.1059 6.49147L15.3341 6.28285L15.5762 6.34704L15.8876 6.53962L15.9481 6.80441L15.8876 7.12538L15.7319 7.34203L14.4173 7.66299L12.8778 7.97593L10.5854 8.51559C10.5705 8.51909 10.56 8.53236 10.56 8.54764C10.56 8.56468 10.573 8.57891 10.59 8.58044L11.6238 8.67402L12.0649 8.69809H13.1459L15.1611 8.85055L15.6886 9.19559L15.9481 9.39619L16 9.62086L15.9481 9.94985L15.8443 10.1023L15.4119 10.3029L15.1351 10.3591L14.0454 10.1023L11.4941 9.49248L10.6205 9.27583H10.4995V9.34804L11.2259 10.0622L12.5665 11.2658L14.2357 12.8225L14.3222 13.0953V13.2076L14.1059 13.5125L13.9243 13.5206L13.8811 13.4804L12.4108 12.3731L12.2984 12.325L11.84 11.8756L10.56 10.7924H10.4735V10.9047L10.7676 11.338L12.333 13.6891L12.4108 14.4112L12.2984 14.6439L11.8919 14.7884L11.667 14.7563L11.4508 14.7081L11.2605 14.5396L10.5254 13.4162L9.5827 11.9719L8.82162 10.672H8.79342C8.76039 10.672 8.73278 10.6972 8.7297 10.73L8.27676 15.5667L8.06919 15.8154L7.6454 16H7.58486L7.17838 15.6951L6.96216 15.1976L7.17838 14.2106L7.43784 12.9268L7.6454 11.9077L7.83567 10.6399L7.95187 10.2164C7.9548 10.2057 7.95069 10.1944 7.94161 10.1881C7.91157 10.1672 7.87034 10.1741 7.84878 10.2037L6.89297 11.5145L5.44 13.4804L4.28973 14.7081L4.01297 14.8205H3.80541L3.5373 14.5717V14.4514L3.58054 14.1304L3.84865 13.7372L5.44 11.7151L6.4 10.4554L7.01872 9.73222C7.04511 9.70139 7.04245 9.65523 7.0127 9.62763C7.00333 9.61894 6.98925 9.61773 6.97854 9.62471L2.75027 12.3811L1.99784 12.4774L1.66919 12.1725L1.71243 11.675L1.86811 11.5145L3.13946 10.6399Z" fill="#D97757"></path>
+      </svg>
+      <span style="vertical-align: middle; color: #141413; font-size: 14px; display: inline-block;">Claude is active in this tab group</span>
+      <div style="display: inline-block; width: 0.5px; height: 32px; background: rgba(31, 30, 29, 0.15); margin: 0 8px; vertical-align: middle;"></div>
+      <button id="claude-static-chat-button" style="position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer; pointer-events: auto; vertical-align: middle; width: 32px; height: 32px; border-radius: 8px; transition: background 0.2s;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="#141413" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; display: block;">
+          <path d="M10 2.5C14.1421 2.5 17.5 5.85786 17.5 10C17.5 14.1421 14.1421 17.5 10 17.5H3C2.79779 17.5 2.61549 17.3782 2.53809 17.1914C2.4607 17.0046 2.50349 16.7895 2.64648 16.6465L4.35547 14.9365C3.20124 13.6175 2.5 11.8906 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5ZM10 3.5C6.41015 3.5 3.5 6.41015 3.5 10C3.5 11.7952 4.22659 13.4199 5.40332 14.5967L5.46582 14.6729C5.52017 14.7544 5.5498 14.8508 5.5498 14.9502C5.5498 15.0828 5.49709 15.2099 5.40332 15.3037L4.20703 16.5H10C13.5899 16.5 16.5 13.5899 16.5 10C16.5 6.41015 13.5899 3.5 10 3.5ZM13.29 9.30371C13.3986 9.05001 13.6925 8.93174 13.9463 9.04004C14.2 9.14863 14.3183 9.44253 14.21 9.69629C13.8506 10.536 13.1645 11.25 12.25 11.25C11.6372 11.25 11.128 10.9289 10.75 10.4648C10.372 10.9289 9.86276 11.25 9.25 11.25C8.63724 11.25 8.12801 10.9289 7.75 10.4648C7.37198 10.9289 6.86276 11.25 6.25 11.25C5.97386 11.25 5.75 11.0261 5.75 10.75C5.75 10.4739 5.97386 10.25 6.25 10.25C6.58764 10.25 7.00448 9.97056 7.29004 9.30371L7.32422 9.2373C7.41431 9.09121 7.5749 9 7.75 9C7.9501 9 8.13123 9.11975 8.20996 9.30371L8.32227 9.53516C8.59804 10.0359 8.95442 10.25 9.25 10.25C9.58764 10.25 10.0045 9.97056 10.29 9.30371L10.3242 9.2373C10.4143 9.09121 10.5749 9 10.75 9C10.9501 9 11.1312 9.11975 11.21 9.30371L11.3223 9.53516C11.598 10.0359 11.9544 10.25 12.25 10.25C12.5876 10.25 13.0045 9.97056 13.29 9.30371Z"></path>
+        </svg>
+        <span id="claude-static-chat-tooltip" style="position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 6px 12px; background: #30302E; color: #FAF9F5; border-radius: 6px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Open chat</span>
+      </button>
+      <button id="claude-static-close-button" style="position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer; pointer-events: auto; vertical-align: middle; width: 32px; height: 32px; margin-left: 4px; border-radius: 8px; transition: background 0.2s;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; display: block;">
+          <path d="M15.1464 4.14642C15.3417 3.95121 15.6582 3.95118 15.8534 4.14642C16.0486 4.34168 16.0486 4.65822 15.8534 4.85346L10.7069 9.99997L15.8534 15.1465C16.0486 15.3417 16.0486 15.6583 15.8534 15.8535C15.6826 16.0244 15.4186 16.0461 15.2245 15.918L15.1464 15.8535L9.99989 10.707L4.85338 15.8535C4.65813 16.0486 4.34155 16.0486 4.14634 15.8535C3.95115 15.6583 3.95129 15.3418 4.14634 15.1465L9.29286 9.99997L4.14634 4.85346C3.95129 4.65818 3.95115 4.34162 4.14634 4.14642C4.34154 3.95128 4.65812 3.95138 4.85338 4.14642L9.99989 9.29294L15.1464 4.14642Z" fill="#141413"></path>
+        </svg>
+        <span id="claude-static-close-tooltip" style="position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 6px 12px; background: #30302E; color: #FAF9F5; border-radius: 6px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Dismiss</span>
+      </button>
+    </div><div id="claude-static-indicator-container" style="position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); align-items: center; justify-content: center; padding: 6px 6px 6px 16px; background: rgb(250, 249, 245); border: 0.5px solid rgba(31, 30, 29, 0.3); border-radius: 14px; box-shadow: rgba(0, 0, 0, 0.15) 0px 40px 80px 0px; z-index: 2147483647; pointer-events: none; white-space: nowrap; user-select: none; font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; margin-right: 8px;">
+        <path d="M3.13946 10.6399L6.28757 8.87462L6.37405 8.73821L6.28757 8.6339H6.13189L5.60432 8.6018L3.80541 8.55366L2.24865 8.48947L0.735135 8.40923H0.492973L0.354595 8.32899L0.181622 8.1685L0.0345946 8.01605L0 7.85557L0.0345946 7.62287L0.138378 7.44634L0.224865 7.40622H0.354595L0.812973 7.44634L1.82486 7.51856L3.34703 7.62287L4.44541 7.68706L6.08 7.85557H6.33946L6.37405 7.75125L6.28757 7.68706L6.21838 7.62287L4.64432 6.55567L2.94054 5.4323L2.04973 4.78235L1.57405 4.45336L1.33189 4.14845L1.22811 3.92377L1.17622 3.69107L1.22811 3.47442L1.33189 3.28185L1.46162 3.13741L1.66054 2.99298H1.87676L2.24865 3.0331L2.39568 3.07322L2.99243 3.53059L4.26378 4.51755L5.92432 5.73721L6.16649 5.93781H6.27892V5.82548L6.16649 5.64092L5.26703 4.01204L4.30703 2.35105L3.87459 1.66098L3.76216 1.25176C3.7391 1.16082 3.69297 0.977332 3.69297 0.970913V0.762287L3.77946 0.505517L3.93513 0.240722L4.18595 0.0882648L4.4627 0H4.67892L4.83459 0.0240722L5.12865 0.0882648L5.4054 0.328987L5.82054 1.27583L6.48649 2.76028L7.52432 4.78235L7.82703 5.38415L7.99135 5.93781L8.05189 6.10632H8.15567V6.01003L8.24216 4.87061L8.39784 3.47442L8.55351 1.67703L8.6054 1.17151L8.85622 0.561685L8.9773 0.417252L9.21946 0.232698H9.35784L9.74703 0.417252L9.97189 0.665998L10.067 0.874624L10.0238 1.17151L9.83351 2.40722L9.46162 4.34102L9.21946 5.64092H9.35784L9.52216 5.47242L10.1795 4.60582L11.2778 3.22568L11.7622 2.68004L12.333 2.07823L12.6962 1.78937L13.0162 1.67703L13.3881 1.78937L13.7168 2.06219L13.8897 2.54363V2.76028L13.6649 3.32197L12.9557 4.22066L12.3676 4.98295L12.0043 5.56871L11.0011 7.02106V7.08526H11.1741L13.0768 6.67603L14.1059 6.49147L15.3341 6.28285L15.5762 6.34704L15.8876 6.53962L15.9481 6.80441L15.8876 7.12538L15.7319 7.34203L14.4173 7.66299L12.8778 7.97593L10.5854 8.51559C10.5705 8.51909 10.56 8.53236 10.56 8.54764C10.56 8.56468 10.573 8.57891 10.59 8.58044L11.6238 8.67402L12.0649 8.69809H13.1459L15.1611 8.85055L15.6886 9.19559L15.9481 9.39619L16 9.62086L15.9481 9.94985L15.8443 10.1023L15.4119 10.3029L15.1351 10.3591L14.0454 10.1023L11.4941 9.49248L10.6205 9.27583H10.4995V9.34804L11.2259 10.0622L12.5665 11.2658L14.2357 12.8225L14.3222 13.0953V13.2076L14.1059 13.5125L13.9243 13.5206L13.8811 13.4804L12.4108 12.3731L12.2984 12.325L11.84 11.8756L10.56 10.7924H10.4735V10.9047L10.7676 11.338L12.333 13.6891L12.4108 14.4112L12.2984 14.6439L11.8919 14.7884L11.667 14.7563L11.4508 14.7081L11.2605 14.5396L10.5254 13.4162L9.5827 11.9719L8.82162 10.672H8.79342C8.76039 10.672 8.73278 10.6972 8.7297 10.73L8.27676 15.5667L8.06919 15.8154L7.6454 16H7.58486L7.17838 15.6951L6.96216 15.1976L7.17838 14.2106L7.43784 12.9268L7.6454 11.9077L7.83567 10.6399L7.95187 10.2164C7.9548 10.2057 7.95069 10.1944 7.94161 10.1881C7.91157 10.1672 7.87034 10.1741 7.84878 10.2037L6.89297 11.5145L5.44 13.4804L4.28973 14.7081L4.01297 14.8205H3.80541L3.5373 14.5717V14.4514L3.58054 14.1304L3.84865 13.7372L5.44 11.7151L6.4 10.4554L7.01872 9.73222C7.04511 9.70139 7.04245 9.65523 7.0127 9.62763C7.00333 9.61894 6.98925 9.61773 6.97854 9.62471L2.75027 12.3811L1.99784 12.4774L1.66919 12.1725L1.71243 11.675L1.86811 11.5145L3.13946 10.6399Z" fill="#D97757"></path>
+      </svg>
+      <span style="vertical-align: middle; color: #141413; font-size: 14px; display: inline-block;">Claude is active in this tab group</span>
+      <div style="display: inline-block; width: 0.5px; height: 32px; background: rgba(31, 30, 29, 0.15); margin: 0 8px; vertical-align: middle;"></div>
+      <button id="claude-static-chat-button" style="position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer; pointer-events: auto; vertical-align: middle; width: 32px; height: 32px; border-radius: 8px; transition: background 0.2s;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="#141413" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; display: block;">
+          <path d="M10 2.5C14.1421 2.5 17.5 5.85786 17.5 10C17.5 14.1421 14.1421 17.5 10 17.5H3C2.79779 17.5 2.61549 17.3782 2.53809 17.1914C2.4607 17.0046 2.50349 16.7895 2.64648 16.6465L4.35547 14.9365C3.20124 13.6175 2.5 11.8906 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5ZM10 3.5C6.41015 3.5 3.5 6.41015 3.5 10C3.5 11.7952 4.22659 13.4199 5.40332 14.5967L5.46582 14.6729C5.52017 14.7544 5.5498 14.8508 5.5498 14.9502C5.5498 15.0828 5.49709 15.2099 5.40332 15.3037L4.20703 16.5H10C13.5899 16.5 16.5 13.5899 16.5 10C16.5 6.41015 13.5899 3.5 10 3.5ZM13.29 9.30371C13.3986 9.05001 13.6925 8.93174 13.9463 9.04004C14.2 9.14863 14.3183 9.44253 14.21 9.69629C13.8506 10.536 13.1645 11.25 12.25 11.25C11.6372 11.25 11.128 10.9289 10.75 10.4648C10.372 10.9289 9.86276 11.25 9.25 11.25C8.63724 11.25 8.12801 10.9289 7.75 10.4648C7.37198 10.9289 6.86276 11.25 6.25 11.25C5.97386 11.25 5.75 11.0261 5.75 10.75C5.75 10.4739 5.97386 10.25 6.25 10.25C6.58764 10.25 7.00448 9.97056 7.29004 9.30371L7.32422 9.2373C7.41431 9.09121 7.5749 9 7.75 9C7.9501 9 8.13123 9.11975 8.20996 9.30371L8.32227 9.53516C8.59804 10.0359 8.95442 10.25 9.25 10.25C9.58764 10.25 10.0045 9.97056 10.29 9.30371L10.3242 9.2373C10.4143 9.09121 10.5749 9 10.75 9C10.9501 9 11.1312 9.11975 11.21 9.30371L11.3223 9.53516C11.598 10.0359 11.9544 10.25 12.25 10.25C12.5876 10.25 13.0045 9.97056 13.29 9.30371Z"></path>
+        </svg>
+        <span id="claude-static-chat-tooltip" style="position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 6px 12px; background: #30302E; color: #FAF9F5; border-radius: 6px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Open chat</span>
+      </button>
+      <button id="claude-static-close-button" style="position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 6px; background: transparent; border: none; cursor: pointer; pointer-events: auto; vertical-align: middle; width: 32px; height: 32px; margin-left: 4px; border-radius: 8px; transition: background 0.2s;">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px; display: block;">
+          <path d="M15.1464 4.14642C15.3417 3.95121 15.6582 3.95118 15.8534 4.14642C16.0486 4.34168 16.0486 4.65822 15.8534 4.85346L10.7069 9.99997L15.8534 15.1465C16.0486 15.3417 16.0486 15.6583 15.8534 15.8535C15.6826 16.0244 15.4186 16.0461 15.2245 15.918L15.1464 15.8535L9.99989 10.707L4.85338 15.8535C4.65813 16.0486 4.34155 16.0486 4.14634 15.8535C3.95115 15.6583 3.95129 15.3418 4.14634 15.1465L9.29286 9.99997L4.14634 4.85346C3.95129 4.65818 3.95115 4.34162 4.14634 4.14642C4.34154 3.95128 4.65812 3.95138 4.85338 4.14642L9.99989 9.29294L15.1464 4.14642Z" fill="#141413"></path>
+        </svg>
+        <span id="claude-static-close-tooltip" style="position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 6px 12px; background: #30302E; color: #FAF9F5; border-radius: 6px; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Dismiss</span>
+      </button>
+    </div></body></html>
